@@ -1,53 +1,49 @@
-import { View, Text } from 'react-native';
-import React from 'react';
-import { Tabs } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import  useTheme  from '@/hooks/userTheme';
 
-const tabslayout = () => {
+import useTheme from "@/hooks/userTheme";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+
+const TabsLayout = () => {
   const { colors } = useTheme();
-  return (
 
+  return (
     <Tabs
       screenOptions={{
-        headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
-          backgroundColor:colors.surface,
-          borderTopWidth: 2,
+          backgroundColor: colors.surface,
+          borderTopWidth: 1,
           borderTopColor: colors.border,
-          height: 70,
+          height: 90,
           paddingBottom: 30,
-          paddingTop:10,
-          
+          paddingTop: 10,
         },
         tabBarLabelStyle: {
-          fontSize: 18,
-          fontWeight: 'bold',
+          fontSize: 12,
+          fontWeight: "600",
         },
+        headerShown: false,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'ToDo',
+          title: "Todos",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="flash-outline" size={size} color={color} />
           ),
         }}
-      /> 
+      />
       <Tabs.Screen
-        name="setting"
+        name="settings"
         options={{
-          title: 'settings',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings" size={size} color={color} />
-          ),
+          title: "Settings",
+          tabBarIcon: ({ color, size }) => <Ionicons name="settings" size={size} color={color} />,
         }}
       />
     </Tabs>
   );
 };
 
-export default tabslayout;
+export default TabsLayout;
